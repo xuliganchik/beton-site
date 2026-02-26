@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Beton Sutka Hisoblagich</title>
+<style>
+    body {font-family: Arial; text-align:center; margin-top:120px;}
+    input, button {padding:10px; font-size:16px; margin:5px;}
+</style>
+</head>
+<body>
+
+<h2>Beton 7 va 28 Sutka Hisobi</h2>
+
+<input type="date" id="sana">
+<button onclick="hisobla()">Hisoblash</button>
+
+<h3 id="natija"></h3>
+
+<script>
+function hisobla() {
+    let sanaInput = document.getElementById("sana").value;
+    if(!sanaInput){
+        alert("Sanani kiriting!");
+        return;
+    }
+
+    let sana = new Date(sanaInput);
+
+    let sana7 = new Date(sana);
+    sana7.setDate(sana7.getDate() + 7);
+
+    let sana28 = new Date(sana);
+    sana28.setDate(sana28.getDate() + 28);
+
+    document.getElementById("natija").innerHTML =
+        "7 sutka: " + sana7.toLocaleDateString("uz-UZ") + "<br>" +
+        "28 sutka: " + sana28.toLocaleDateString("uz-UZ");
+}
+</script>
+
+</body>
+</html>
